@@ -452,6 +452,7 @@ body.role-trasportatore #pd-w,body.role-trasportatore label:has(+#pd-w),body.rol
  <div id="mk-sl"><label>Stato</label><select id="mk-st"><option value="aperto">Aperto</option><option value="chiuso">Concluso / non più interessato</option></select></div>
  <div id="mk-m" class="ko"></div>
  <button class="btn" id="mk-sv">Salva</button><button class="btn g" id="mk-x" hidden>Elimina</button><button class="btn g" id="mk-cl">Chiudi</button></dialog>
+<dialog id="dlgab1"><h2>Abbuona</h2><div id="a1-i"></div><label>A cosa si riferisce</label><select id="a1-w"></select><label>Importo da abbuonare (€)</label><div class="row"><input id="a1-p" type="number" step="0.01" min="0" inputmode="decimal" style="flex:1"><button class="btn g sm" id="a1-t" type="button">Tutto</button></div><label>Motivo (facoltativo)</label><input id="a1-m" type="text" placeholder="es. incidente, accordo con il cliente"><div id="a1-e" class="ko"></div><button class="btn" id="a1-s">Abbuona</button><button class="btn g" id="a1-x">Chiudi</button></dialog>
 <dialog id="dlgab"><h2>Arretrati</h2><div id="ab-i"></div><button class="btn g" id="ab-c">Chiudi</button></dialog>
 <dialog id="dlgs"><h2>Nuova stagione</h2>
  <div id="ss-i"></div>
@@ -2531,21 +2532,36 @@ function rollOpen(){const pv=rollPreview(),cu=db.rl&&Math.max(0,...db.pag.map(p=
 // ---- Arretrati: valutarli, abbuonarli (non portarli avanti) o lasciarli
 let abF='ALL';
 function abRows(){return db.cl.map(c=>{const pa=r2(arrOpen(c)),cu=r2(Math.max(0,daPagare(c)));return{c,pa,cu,t:r2(pa+cu)}}).filter(x=>x.t>.004).sort((a,b)=>a.t-b.t)}
+function abPart(c,y,v,n){const a=(c.arr||[]).find(x=>x.y===y&&r2(x.imp-(x.pag||0))>.004);if(!a)return 0;const r=r2(Math.min(v,a.imp-(a.pag||0)));if(!(r>.004))return 0;(c.abb=c.abb||[]).push({y,imp:r,d:oggi(),n:n||'Abbuonato'});a.imp=r2(a.imp-r);
+ if(r2(a.imp-(a.pag||0))<=.004){if((a.pag||0)>.004)a.imp=r2(a.pag);else c.arr=c.arr.filter(x=>x!==a)}if(!c.arr.length)delete c.arr;return r}
+let AB1=null;
+const ab1Items=c=>arrList(c).map(x=>({k:'Y'+x.y,y:x.y,max:r2(x.imp-(x.pag||0)),n:'Arretrato '+x.y})).concat(r2(Math.max(0,daPagare(c)))>.004?[{k:'C',y:db.yr,max:r2(Math.max(0,daPagare(c))),n:'Stagione '+db.yr+' (in corso)'}]:[]);
+function ab1Open(id){const c=cli(id);if(!c)return;const it=ab1Items(c);if(!it.length)return toast('Questo cliente non deve nulla');AB1=id;const tot=r2(it.reduce((a,x)=>a+x.max,0));
+ $('#a1-i').innerHTML=`<div class="row"><span class="num">${fid(c.id)}</span><div><b>${esc(c.nome)}</b><div class="mut">${it.map(x=>x.n+': '+e2(x.max)).join(' · ')}</div></div></div>`;
+ $('#a1-w').innerHTML=(it.length>1?`<option value="A">Tutto, dal più vecchio (${e2(tot)})</option>`:'')+it.map(x=>`<option value="${x.k}">${x.n} (${e2(x.max)})</option>`).join('');$('#a1-p').value='';$('#a1-m').value='';$('#a1-e').textContent='';$('#dlgab1').showModal()}
+const ab1Max=()=>{const c=cli(AB1),it=ab1Items(c),w=$('#a1-w').value;return w==='A'?r2(it.reduce((a,x)=>a+x.max,0)):((it.find(x=>x.k===w)||{}).max||0)};
+$('#a1-x').onclick=()=>$('#dlgab1').close();
+$('#a1-t').onclick=()=>{$('#a1-p').value=ab1Max()};
+$('#a1-s').onclick=()=>{const c=cli(AB1);if(!c)return;const v=r2(+String($('#a1-p').value).replace(',','.')||0),max=ab1Max(),e=$('#a1-e'),w=$('#a1-w').value,m=$('#a1-m').value.trim();
+ if(!(v>0)){e.textContent="Scrivi l'importo da abbuonare";return}if(v>max+.004){e.textContent='Non puoi abbuonare più di '+e2(max);return}
+ let rest=v;const it=ab1Items(c).filter(x=>w==='A'||x.k===w);
+ for(const x of it){if(rest<=.004)break;const q=r2(Math.min(rest,x.max));if(x.k==='C'){const o=c.scn||{imp:0,n:''};c.scn={imp:r2((o.imp||0)+q),n:[o.n,m||'Abbuono'].filter(Boolean).join('; '),d:oggi()}}else abPart(c,x.y,q,m||'Abbuonato');rest=r2(rest-q)}
+ save();render();$('#dlgab1').close();abOpen();toast('Abbuonati '+e2(v))};
 function abAb(c,y,n){const a=(c.arr||[]).find(x=>x.y===y);if(!a)return 0;const r=r2(a.imp-(a.pag||0));if(r>.004)(c.abb=c.abb||[]).push({y,imp:r,d:oggi(),n:n||'Abbuonato'});
  if((a.pag||0)>.004)a.imp=r2(a.pag);else c.arr=c.arr.filter(x=>x!==a);if(!c.arr.length)delete c.arr;return r}
 function abOpen(){const all=abRows(),rows=all.filter(x=>abF==='ALL'||(abF==='PRE'&&x.pa>.004)||(abF==='CUR'&&x.cu>.004)),tot=r2(rows.reduce((a,x)=>a+(abF==='PRE'?x.pa:abF==='CUR'?x.cu:x.t),0)),ab=db.cl.flatMap(c=>(c.abb||[]).map(x=>({c,x}))).sort((a,b)=>a.x.d<b.x.d?1:-1);
  $('#ab-i').innerHTML=`<div class="mon"><div>Clienti<b>${rows.length}</b></div><div>Totale<b>${e2(tot)}</b></div><div>Abbuonati<b>${e2(r2(ab.reduce((a,x)=>a+x.x.imp,0)))}</b></div></div>
  <div class="chips">${[['ALL','Tutti ('+all.length+')'],['PRE','Anni precedenti ('+all.filter(x=>x.pa>.004).length+')'],['CUR','Stagione '+db.yr+' ('+all.filter(x=>x.cu>.004).length+')']].map(([k,n])=>`<button class="chip ${abF===k?'on':''}" data-abf="${k}">${n}</button>`).join('')}</div>
- <p class="mut">Per ogni cliente vedi quanto deve per anno, compresa la stagione ${db.yr} in corso. "Abbuona" cancella gli arretrati degli anni precedenti (resta registrato qui sotto e si può ripristinare); per la stagione in corso usa "Sconto" dalla scheda del cliente. Per decidere a fine stagione quali residui portare avanti usa "Stagione" → Nuova stagione.</p>
+ <p class="mut">Per ogni cliente vedi quanto deve per anno, compresa la stagione ${db.yr} in corso. "Abbuona…" ti fa scegliere quanto abbuonare, per gli anni precedenti o per la stagione in corso. Gli abbuoni degli anni precedenti restano registrati qui sotto e si possono ripristinare; quello della stagione in corso diventa uno sconto, che puoi togliere dalla scheda del cliente. Per decidere a fine stagione quali residui portare avanti usa "Stagione" → Nuova stagione.</p>
  <label>Abbuona tutti gli arretrati fino a (€)</label><div class="row"><input id="ab-th" type="number" step="0.01" min="0" inputmode="decimal" placeholder="es. 10" style="flex:1"><button class="btn g sm" id="ab-all">Abbuona</button></div>
- <div class="cl" style="max-height:40vh;margin-top:8px">${rows.length?rows.map(({c,t,pa,cu})=>`<div class="row" style="padding:5px 0;border-bottom:1px solid var(--line)"><div style="flex:1"><b>${fid(c.id)}</b> ${esc(c.nome)}<div class="mut">${arrList(c).map(x=>x.y+': '+e2(r2(x.imp-(x.pag||0)))).concat(cu>.004?[db.yr+' (in corso): '+e2(cu)]:[]).join(' · ')}</div></div><b>${e2(t)}</b> ${pa>.004?`<button class="btn g sm" data-ab1="${c.id}">Abbuona</button>`:''}</div>`).join(''):'<span class="mut">Nessun cliente da mostrare.</span>'}</div>
+ <div class="cl" style="max-height:40vh;margin-top:8px">${rows.length?rows.map(({c,t,pa,cu})=>`<div class="row" style="padding:5px 0;border-bottom:1px solid var(--line)"><div style="flex:1"><b>${fid(c.id)}</b> ${esc(c.nome)}<div class="mut">${arrList(c).map(x=>x.y+': '+e2(r2(x.imp-(x.pag||0)))).concat(cu>.004?[db.yr+' (in corso): '+e2(cu)]:[]).join(' · ')}</div></div><b>${e2(t)}</b> <button class="btn g sm" data-ab1="${c.id}">Abbuona…</button></div>`).join(''):'<span class="mut">Nessun cliente da mostrare.</span>'}</div>
  ${ab.length?`<h3 style="margin:10px 0 4px">Abbuonati</h3><div class="cl" style="max-height:22vh">${ab.map(({c,x})=>`<div class="row" style="padding:4px 0"><div style="flex:1"><b>${fid(c.id)}</b> ${esc(c.nome)}<div class="mut">${x.y}: ${e2(x.imp)} · ${dmy(x.d)}${x.n?' · '+esc(x.n):''}</div></div><button class="btn g sm" data-abr="${c.id}:${c.abb.indexOf(x)}">Ripristina</button></div>`).join('')}</div>`:''}`;
  if(!$('#dlgab').open)$('#dlgab').showModal()}
 $('#ab-c').onclick=()=>$('#dlgab').close();
 $('#ab-i').onclick=e=>{const d=e.target.dataset||{};
  if(d.abf){abF=d.abf;abOpen()}
- else if(d.ab1){const c=cli(+d.ab1);if(!c)return;askQ('Abbuonare gli arretrati?',`${esc(c.nome)}: ${arrTxt(c)} (totale ${e2(arrOpen(c))}).<br>L'arretrato viene cancellato e resta registrato tra gli abbuonati.`,'Abbuona').then(ok=>{if(!ok)return;arrList(c).map(x=>x.y).forEach(y=>abAb(c,y));save();render();abOpen();toast('Arretrato abbuonato')})}
- else if(d.abr){const[ci,i]=d.abr.split(':').map(Number),c=cli(ci),x=c&&c.abb&&c.abb[i];if(!x)return;(c.arr=c.arr||[]).push({y:x.y,imp:x.imp,pag:0});c.abb.splice(i,1);if(!c.abb.length)delete c.abb;save();render();abOpen();toast('Arretrato ripristinato')}
+ else if(d.ab1)ab1Open(+d.ab1)
+ else if(d.abr){const[ci,i]=d.abr.split(':').map(Number),c=cli(ci),x=c&&c.abb&&c.abb[i];if(!x)return;{const ex=(c.arr||[]).find(z=>z.y===x.y);if(ex)ex.imp=r2(ex.imp+x.imp);else(c.arr=c.arr||[]).push({y:x.y,imp:x.imp,pag:0})}c.abb.splice(i,1);if(!c.abb.length)delete c.abb;save();render();abOpen();toast('Arretrato ripristinato')}
  else if(e.target.id==='ab-all'){const t=+String($('#ab-th').value).replace(',','.')||0;if(!(t>0))return toast('Scrivi la cifra massima');const l=abRows().filter(x=>x.pa>.004&&x.pa<=t);if(!l.length)return toast('Nessun arretrato fino a '+e2(t));
   askQ('Abbuonare gli arretrati piccoli?',`<b>${l.length}</b> clienti con arretrati fino a ${e2(t)}, in totale ${e2(r2(l.reduce((a,x)=>a+x.pa,0)))}.`,'Abbuona').then(ok=>{if(!ok)return;l.forEach(({c})=>arrList(c).map(x=>x.y).forEach(y=>abAb(c,y)));save();render();abOpen();toast('Arretrati abbuonati: '+l.length)})}};
 function rollRows(){return db.cl.map(c=>({c,r:r2(daPagare(c))})).filter(x=>x.r>.004).sort((a,b)=>b.r-a.r)}
