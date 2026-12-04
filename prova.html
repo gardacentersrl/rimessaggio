@@ -2668,13 +2668,15 @@ $('#b-x').onclick=()=>expXlsx('prenotazioni-'+(by||'tutte')+'.xlsx','Prenotazion
 function shOpen(id){const c=cli(id);if(!c)return;
  const pg=db.pag.filter(p=>p.cid===id).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:(b.id||0)-(a.id||0));
  const open=Object.fromEntries(arrList(c).map(x=>[String(x.y),r2(x.imp-(x.pag||0))]));
- let h=`<div class="card"><b>Stagione ${db.yr} (in corso)</b><div class="mut">Tariffa ${eur(tarC(c))}${scnImp(c)?' · sconto '+eur(scnImp(c)):''} · acconto ${eur(c.acconto||0)} · pagato ${eur(c.pagato||0)} · da pagare <b>${eur(daPagare(c))}</b></div>${scXt(c)}</div>`;
+ let h=`<div class="card"><b>Stagione ${db.yr} (in corso)</b><div class="mut">Tariffa ${eur(tarC(c))}${scnImp(c)?' · sconto '+eur(scnImp(c)):''} · acconto ${eur(c.acconto||0)} · pagato ${eur(c.pagato||0)} · da pagare <b>${eur(daPagare(c))}</b></div>${scXt(c)}${scnImp(c)&&ROLE==='master'?`<div style="margin-top:8px"><button class="btn g sm" data-shsc="${c.id}">Modifica sconto</button> <button class="btn g sm" data-shsr="${c.id}">Togli lo sconto</button></div>`:''}</div>`;
  const hs=(c.hist||[]).slice().sort((a,b)=>b.y-a.y);
  h+='<h3>Stagioni precedenti</h3>'+(hs.length?hs.map(x=>`<div class="card"><b>Stagione ${x.y}</b><div class="mut">Tariffa ${eur(x.tar)}${x.sc?' · sconto '+eur(x.sc)+(x.sn?' ('+esc(x.sn)+')':''):''} · acconto ${eur(x.acc)} · extra ${eur(x.ext)} · pagato ${eur(x.pag)}${x.cg?' · <b>'+(x.res<0?'credito non usato ':'congelati ')+eur(x.cg)+' riportati al '+(x.y+1)+'</b>':''}</div><div class="mut">${x.res>0?(open[String(x.y)]>.004?'Residuo '+eur(x.res)+' · <b style="color:var(--out)">ancora da incassare '+e2(open[String(x.y)])+'</b>':'Residuo '+eur(x.res)+' · poi incassato'):'Saldata'}</div></div>`).join(''):'<p class="mut">Nessuna stagione precedente.</p>');
  h+='<h3>Pagamenti</h3>'+(pg.length?pg.map(p=>`<div class="card"><div class="row"><div><b>${dmy(p.d)}</b> · ${esc(opLab(p))} · ${esc(String(p.mod||'').toLowerCase())}<div class="mut">Stagione ${p.s||p.y}${p.note?' · '+esc(p.note):''}</div></div><b style="flex:none">${e2(p.imp)}</b></div></div>`).join(''):'<p class="mut">Nessun pagamento registrato.</p>');
  h+='<h3>Uscite</h3>'+habHtml(id);
  $('#sh-t').textContent=fid(id)+' · '+(c.nome||'');$('#sh-b').innerHTML=h;$('#dlgsh').showModal()}
 $('#sh-x').onclick=()=>$('#dlgsh').close();
+$('#sh-b').onclick=async e=>{const d=e.target.dataset||{};if(d.shsc){$('#dlgsh').close();scOpen(+d.shsc);return}
+ if(d.shsr){const c=cli(+d.shsr);if(!c)return;if(!await askQ('Togliere lo sconto?',esc(c.nome)+': lo sconto di <b>'+eur(scnImp(c))+'</b> viene annullato e il cliente torna a dover pagare la tariffa intera.','Togli lo sconto'))return;delete c.scn;save();render();toast('Sconto tolto');shOpen(c.id)}};
 // ---- Ruoli: conferme dei movimenti di Enrico, backup settimanale, nuovo trasporto
 const pendList=()=>db.tr.filter(x=>x.pend).map(x=>['tr',x]).concat(db.trp.filter(x=>x.pend).map(x=>['trp',x]));
 const pendTxt=(k,x)=>{const c=cli(x.cid)||{};return k==='tr'?`${esc(fid(x.cid))} ${esc(c.nome||'')} · ${esc(x.tipo)} del ${dmy(x.d)}${x.ora?' ore '+x.ora+':00':''} · ${eur(x.imp||0)}`:`${esc(fid(x.cid))} ${esc(c.nome||'')} · pagamento trasporto ${eur(x.imp)} del ${dmy(x.d)}`};
