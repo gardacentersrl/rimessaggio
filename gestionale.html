@@ -318,7 +318,7 @@ body.role-trasportatore #pd-w,body.role-trasportatore label:has(+#pd-w),body.rol
 </main>
 <div id="res" hidden><div class="in"><div class="rhd"><button class="btn g sm" id="rs-back" style="margin:0;width:auto">← Rimessaggio</button><b style="font-size:19px">Residenza Camporengo</b></div><div class="chips" id="rs-tabs"></div><div id="rs-b"></div></div></div>
 <dialog id="dlgra"><h2 id="ra-t"></h2><label>Numero</label><input id="ra-n" type="number" inputmode="numeric"><label>Nome o descrizione</label><input id="ra-nm" placeholder="es. Bilocale piano terra"><label>Canone mensile (€)</label><input id="ra-c" type="number" step="0.01" inputmode="decimal"><label>Descrizione dell'unità per il contratto</label><textarea id="ra-cat" rows="3" style="width:100%" placeholder="es. ammobiliata di vani (2,5) identificata al NCEU Comune di Cavaion V.se Foglio 4 Sub. 3 part. 270 Mapp. 365644 cat A/3"></textarea><label>Note</label><input id="ra-x"><div id="ra-ten" style="margin-top:8px"></div><div id="ra-e" class="ko"></div><button class="btn" id="ra-ok">Salva</button><button class="btn g" id="ra-d">Elimina appartamento</button><button class="btn g" id="ra-no">Chiudi</button></dialog>
-<dialog id="dlgri"><h2 id="ri-ti"></h2><label>Appartamento</label><select id="ri-ap"></select><label>Nome e cognome</label><input id="ri-n"><label>Codice fiscale</label><input id="ri-cf" autocapitalize="characters"><label>Data di nascita</label><input id="ri-nd" type="date"><label>Luogo di nascita</label><input id="ri-nl"><label>Telefono</label><input id="ri-t" type="tel"><label>Email</label><input id="ri-m" type="email"><label>Documento</label><select id="ri-dt"><option value="ID">Carta d'identità</option><option value="PASS">Passaporto</option><option value="PAT">Patente</option></select><label>Numero documento</label><input id="ri-dn"><label>Scadenza documento</label><input id="ri-ds" type="date"><label>Inizio contratto</label><input id="ri-i" type="date"><label>Fine contratto (vuoto = a tempo indeterminato)</label><input id="ri-f" type="date"><label>Canone mensile (€)</label><input id="ri-c" type="number" step="0.01" inputmode="decimal"><label>Deposito cauzionale (€)</label><input id="ri-d" type="number" step="0.01" inputmode="decimal"><label>Spese e oneri accessori (€ al mese)</label><input id="ri-sp" type="number" step="0.01" inputmode="decimal"><label>Giorno del mese entro cui pagare</label><input id="ri-gp" type="number" min="1" max="31" inputmode="numeric" placeholder="5"><label>Vendita dell'immobile prevista entro il (contratto transitorio)</label><input id="ri-es" type="date"><label>Note</label><input id="ri-x"><div id="ri-e" class="ko"></div><button class="btn" id="ri-ok">Salva</button><button class="btn g" id="ri-no">Chiudi</button></dialog>
+<dialog id="dlgri"><h2 id="ri-ti"></h2><label>Appartamento</label><select id="ri-ap"></select><label>Nome e cognome</label><input id="ri-n"><label>Codice fiscale</label><input id="ri-cf" autocapitalize="characters"><label>Data di nascita</label><input id="ri-nd" type="date"><label>Luogo di nascita</label><input id="ri-nl"><label>Cognome (se il nome ha più parole, es. De Luca)</label><input id="ri-cg"><label>Nazionalità</label><select id="ri-na"><option value="IT">Italia</option><option value="NL">Paesi Bassi</option><option value="DE">Germania</option><option value="AT">Austria</option><option value="CH">Svizzera</option><option value="BE">Belgio</option><option value="DK">Danimarca</option><option value="GB">Regno Unito</option><option value="FR">Francia</option></select><label>Telefono</label><input id="ri-t" type="tel"><label>Email</label><input id="ri-m" type="email"><label>Documento</label><select id="ri-dt"><option value="ID">Carta d'identità</option><option value="PASS">Passaporto</option><option value="PAT">Patente</option></select><label>Numero documento</label><input id="ri-dn"><label>Scadenza documento</label><input id="ri-ds" type="date"><label>Inizio contratto</label><input id="ri-i" type="date"><label>Fine contratto (vuoto = a tempo indeterminato)</label><input id="ri-f" type="date"><label>Canone mensile (€)</label><input id="ri-c" type="number" step="0.01" inputmode="decimal"><label>Deposito cauzionale (€)</label><input id="ri-d" type="number" step="0.01" inputmode="decimal"><label>Spese e oneri accessori (€ al mese)</label><input id="ri-sp" type="number" step="0.01" inputmode="decimal"><label>Giorno del mese entro cui pagare</label><input id="ri-gp" type="number" min="1" max="31" inputmode="numeric" placeholder="5"><label>Vendita dell'immobile prevista entro il (contratto transitorio)</label><input id="ri-es" type="date"><label>Note</label><input id="ri-x"><div id="ri-e" class="ko"></div><button class="btn" id="ri-ok">Salva</button><button class="btn g" id="ri-no">Chiudi</button></dialog>
 <dialog id="dlgrs"><h2 id="rsc-t"></h2><div id="rsc-b"></div><button class="btn g" id="rsc-x" style="margin-top:10px">Chiudi</button></dialog>
 <dialog id="dlgrv" style="width:min(96vw,640px)"><div id="rv-b"></div><button class="btn g" id="rv-x">Chiudi</button></dialog>
 <dialog id="dlgrf" style="width:min(96vw,520px)"><h2>Firma del contratto</h2><div class="mut" id="rf-i"></div><div id="rf-tx" style="white-space:pre-wrap;max-height:34vh;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;font-size:14px;background:var(--card)"></div><label class="chk"><input type="checkbox" id="rf-ok"> Ho letto e accetto il contratto</label><label class="chk"><input type="checkbox" id="rf-ok2"> Approvo specificamente gli articoli 1-18 elencati in fondo (art. 1342 c.c.)</label><label>Firma qui sotto</label><canvas id="rf-c" style="width:100%;height:150px;border:1px dashed var(--line);border-radius:10px;touch-action:none;background:#fff"></canvas><button class="btn g sm" id="rf-cl" type="button">Cancella la firma</button><div id="rf-e" class="ko"></div><button class="btn" id="rf-s">Firma e conferma</button><button class="btn g" id="rf-no">Annulla</button></dialog>
@@ -977,9 +977,133 @@ function rsI(){const q=RQ.toLowerCase(),f=fdb(),all=RS('rzi').filter(t=>!q||(t.n
  at=all.filter(t=>t.stato==='attivo'),ch=all.filter(t=>t.stato!=='attivo');
  return `<input id="rs-q" type="search" placeholder="Cerca nome, appartamento o codice fiscale" value="${esc(RQ)}"><button class="btn" id="rs-newT" style="margin-top:8px">Nuovo inquilino</button>`+(at.length?at.map(row).join(''):'<p class="mut">Nessun inquilino attivo.</p>')+(ch.length?'<h3>Contratti chiusi</h3>'+ch.map(row).join(''):'')}
 function rsP(){const yrs=[...new Set(RS('rzp').map(p=>p.y).concat([oggi().slice(0,4)]))].sort().reverse(),l=RS('rzp').filter(p=>p.y===RY).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:b.n<a.n?-1:1),tot=l.reduce((s,p)=>s+p.imp,0),mp=oggi().slice(0,7),
- due=RS('rzi').filter(t=>t.stato==='attivo'&&(t.canone||0)>0&&(!t.ini||t.ini.slice(0,7)<=mp)&&!RS('rzp').some(p=>p.ri===t.id&&p.per===mp));
- return `<div class="card"><b>Da incassare per ${rMon(mp)}</b>${due.length?due.map(t=>`<div class="row" style="margin-top:6px"><div style="flex:1"><b>${(rApt(t.ap)||{}).n||'?'}</b> ${esc(t.nome)}<div class="mut">${eur(t.canone)}</div></div><button class="btn sm" style="margin:0;flex:none" data-rpay="${t.id}">Incassa</button></div>`).join(''):'<div class="mut">Tutti hanno pagato.</div>'}</div>
- <select id="rs-y">${yrs.map(y=>`<option ${y===RY?'selected':''}>${y}</option>`).join('')}</select><div class="mut" style="margin:6px 0">${l.length} pagamenti · totale ${eur(tot)}</div>`+(l.length?l.map(p=>`<div class="card"><div class="row"><div style="flex:1;min-width:0"><b>${esc(p.nome)}</b> <span class="mut">app. ${(rApt(p.ap)||{}).n||'?'}</span><div class="mut">${rD(p.d)} · ${esc(rMon(p.per)||'—')} · ${p.mod.toLowerCase()}${p.note?' · '+esc(p.note):''}</div><div class="mut">Ricevuta n. ${p.y}/${p.n}</div></div><b>${eur(p.imp)}</b></div><div style="margin-top:6px"><button class="btn g sm" data-rric="${p.id}">Ricevuta PDF</button> <button class="btn g sm" data-rmail="${p.id}">Invia per email</button> <button class="btn g sm" data-rdel="${p.id}">Elimina</button></div></div>`).join(''):'<p class="mut">Nessun pagamento in questo anno.</p>')}
+ act=RS('rzi').filter(t=>t.stato==='attivo').sort((x,y)=>((rApt(x.ap)||{}).n||0)-((rApt(y.ap)||{}).n||0)),paid=t=>RS('rzp').some(q=>q.ri===t.id&&q.per===mp),fx=rFx(),nx=l.filter(q=>!q.xd).length;
+ return `<div class="card"><b>Registra un pagamento</b><div class="mut">Scegli l'appartamento · mese di ${rMon(mp)}</div>${act.length?act.map(t=>`<div class="row" style="margin-top:8px;gap:10px"><span class="num" style="font-size:20px;min-width:30px">${(rApt(t.ap)||{}).n||'?'}</span><div style="flex:1;min-width:0"><b>${esc(t.nome)}</b><div class="mut">${eur(t.canone||0)} · ${paid(t)?'<span class="ok">pagato</span>':'da incassare'}</div></div><button class="btn sm ${paid(t)?'g':''}" style="margin:0;flex:none" data-rpay="${t.id}">Incassa</button></div>`).join(''):'<div class="mut">Nessun inquilino attivo: aggiungilo da Inquilini.</div>'}</div>
+ <select id="rs-y">${yrs.map(y=>`<option ${y===RY?'selected':''}>${y}</option>`).join('')}</select><div class="mut" style="margin:6px 0">${l.length} pagamenti · totale ${eur(tot)}</div>`+(l.length?l.map(p=>`<div class="card"><div class="row"><div style="flex:1;min-width:0"><b>${esc(p.nome)}</b> <span class="mut">app. ${(rApt(p.ap)||{}).n||'?'}</span><div class="mut">${rD(p.d)} · ${esc(rMon(p.per)||'—')} · ${p.mod.toLowerCase()}${p.note?' · '+esc(p.note):''}</div><div class="mut">Ricevuta n. ${p.y}/${p.n}</div></div><b>${eur(p.imp)}</b></div><div style="margin-top:6px"><button class="btn g sm" data-rric="${p.id}">Ricevuta PDF</button> <button class="btn g sm" data-rmail="${p.id}">Invia per email</button> <button class="btn g sm" data-rdel="${p.id}">Elimina</button></div></div>`).join(''):'<p class="mut">Nessun pagamento in questo anno.</p>')+rsFx(nx)}
+const rFx=()=>{const c=rCfg();if(!c.fx)c.fx={al:'N4',sz:'R00',st:1,ind:'LOC. CAMPOREGGIO',cap:'37010',com:'CAVAION VERONESE',pr:'VR'};return c.fx};
+function rsFx(nx){const x=rFx();return `<h3>Fatture XML per il commercialista</h3><div class="card"><div class="mut">Un file XML per ogni pagamento di ${RY}, nello stesso formato del rimessaggio, in un unico ZIP. Il numero fattura parte da quello che indichi qui e prosegue da solo.</div>
+ <label>IVA</label><select id="rx-al"><option value="N4" ${x.al==='N4'?'selected':''}>Esente (locazione abitativa, N4)</option><option value="22" ${x.al==='22'?'selected':''}>22%</option><option value="10" ${x.al==='10'?'selected':''}>10%</option></select>
+ <label>Sezionale (lettere dopo il numero, es. R00)</label><input id="rx-sz" value="${esc(x.sz)}"><label>Primo numero fattura dell'anno</label><input id="rx-st" type="number" inputmode="numeric" value="${x.st||1}">
+ <label>Indirizzo degli inquilini sulla fattura</label><input id="rx-ind" value="${esc(x.ind)}"><div class="row" style="gap:8px"><input id="rx-cap" value="${esc(x.cap)}" placeholder="CAP" style="flex:1"><input id="rx-com" value="${esc(x.com)}" placeholder="Comune" style="flex:2"><input id="rx-pr" value="${esc(x.pr)}" placeholder="Prov." style="flex:1"></div>
+ <button class="btn g" id="rx-s">Salva queste impostazioni</button><button class="btn" id="rx-d">Scarica XML nuovi (${nx})</button><button class="btn g" id="rx-d2">Riscarica tutti i pagamenti dell'anno</button></div>`}
+const RZ_SEZ=null;
+function rzSplit(t){const nm0=String(t.nome||'').trim(),w=nm0.split(/\s+/),cg=(t.cg||'').trim()||w[w.length-1]||'';let nm=nm0;if(cg&&nm0.toUpperCase().endsWith(cg.toUpperCase()))nm=nm0.slice(0,nm0.length-cg.length).trim();return[(nm||cg).toUpperCase(),cg.toUpperCase()]}
+function rzXml(p){const t=rTen(p.ri);if(!t)return{err:'inquilino non trovato'};if(!p.fnum)return{err:'manca il numero fattura'};const fx=rFx(),cd=XML_CED,iso=t.naz||'IT',a=rApt(p.ap)||{},cf=String(t.cf||'').trim().toUpperCase(),[nm,cg]=rzSplit(t);
+ if(iso==='IT'&&!/^[A-Z0-9]{11,16}$/.test(cf))return{err:'manca il codice fiscale (scheda inquilino)'};
+ const lordo=r2(+p.imp),al=fx.al==='N4'?0:+fx.al||0,imp=al?r2(lordo/(1+al/100)):lordo,iva=r2(lordo-imp),alS=al.toFixed(2),nat=al?'':'\n\t\t\t\t<Natura>N4</Natura>',natR=al?'':'\n\t\t\t\t<Natura>N4</Natura>',rif=al?'':'\n\t\t\t\t<RiferimentoNormativo>Esente art. 10 n. 8 DPR 633/72</RiferimentoNormativo>',
+  desc=`Canone di locazione ${rMon(p.per)||rD(p.d)} - ${rAN(a)}`,mp=XML_MP[p.mod]||'MP05',ib=(typeof mlCfg==='function'&&String(mlCfg().iban||'').replace(/\s/g,''))||cd.iban,
+  idf=iso==='IT'?`<CodiceFiscale>${xe(cf)}</CodiceFiscale>`:`<IdFiscaleIVA>
+					<IdPaese>${iso}</IdPaese>
+					<IdCodice>${cd.ph}</IdCodice>
+				</IdFiscaleIVA>`,num=String(p.fnum).trim(),U=v=>String(v||'').trim().toUpperCase();
+ const x=`<FatturaElettronica xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" versione="FPR12" xmlns="http://ivaservizi.agenziaentrate.gov.it/docs/xsd/fatture/v1.2">
+	<FatturaElettronicaHeader xmlns="">
+		<DatiTrasmissione>
+			<IdTrasmittente>
+				<IdPaese>IT</IdPaese>
+				<IdCodice>${cd.tr}</IdCodice>
+			</IdTrasmittente>
+			<ProgressivoInvio>${900000+p.id}</ProgressivoInvio>
+			<FormatoTrasmissione>FPR12</FormatoTrasmissione>
+			<CodiceDestinatario>${iso==='IT'?'0000000':'XXXXXXX'}</CodiceDestinatario>
+		</DatiTrasmissione>
+		<CedentePrestatore>
+			<DatiAnagrafici>
+				<IdFiscaleIVA>
+					<IdPaese>IT</IdPaese>
+					<IdCodice>${cd.iva}</IdCodice>
+				</IdFiscaleIVA>
+				<CodiceFiscale>${cd.iva}</CodiceFiscale>
+				<Anagrafica>
+					<Denominazione>${xe(cd.den)}</Denominazione>
+				</Anagrafica>
+				<RegimeFiscale>RF01</RegimeFiscale>
+			</DatiAnagrafici>
+			<Sede>
+				<Indirizzo>${xe(cd.ind)}</Indirizzo>
+				<CAP>${cd.cap}</CAP>
+				<Comune>${xe(cd.com)}</Comune>
+				<Provincia>${cd.pr}</Provincia>
+				<Nazione>IT</Nazione>
+			</Sede>
+		</CedentePrestatore>
+		<CessionarioCommittente>
+			<DatiAnagrafici>
+				${idf}
+				<Anagrafica>
+					<Nome>${xe(nm)}</Nome>
+					<Cognome>${xe(cg)}</Cognome>
+				</Anagrafica>
+			</DatiAnagrafici>
+			<Sede>
+				<Indirizzo>${xe(U(fx.ind)||'N/D')}</Indirizzo>
+				<CAP>${/^\d{5}$/.test(String(fx.cap||'').trim())?String(fx.cap).trim():'00000'}</CAP>
+				<Comune>${xe(U(fx.com)||'N/D')}</Comune>
+				<Provincia>${xe(U(fx.pr)||'VR')}</Provincia>
+				<Nazione>IT</Nazione>
+			</Sede>
+		</CessionarioCommittente>
+		<TerzoIntermediarioOSoggettoEmittente>
+			<DatiAnagrafici>
+				<IdFiscaleIVA>
+					<IdPaese>IT</IdPaese>
+					<IdCodice>${cd.intId}</IdCodice>
+				</IdFiscaleIVA>
+				<Anagrafica>
+					<Denominazione>${cd.intDen}</Denominazione>
+				</Anagrafica>
+			</DatiAnagrafici>
+		</TerzoIntermediarioOSoggettoEmittente>
+		<SoggettoEmittente>TZ</SoggettoEmittente>
+	</FatturaElettronicaHeader>
+	<FatturaElettronicaBody xmlns="">
+		<DatiGenerali>
+			<DatiGeneraliDocumento>
+				<TipoDocumento>TD01</TipoDocumento>
+				<Divisa>EUR</Divisa>
+				<Data>${p.d}</Data>
+				<Numero>${xe(num)}</Numero>
+				<ImportoTotaleDocumento>${lordo.toFixed(2)}</ImportoTotaleDocumento>
+			</DatiGeneraliDocumento>
+		</DatiGenerali>
+		<DatiBeniServizi>
+			<DettaglioLinee>
+				<NumeroLinea>1</NumeroLinea>
+				<Descrizione>${xe(desc)}</Descrizione>
+				<Quantita>1.00000000</Quantita>
+				<PrezzoUnitario>${imp.toFixed(8)}</PrezzoUnitario>
+				<PrezzoTotale>${imp.toFixed(2)}000000</PrezzoTotale>
+				<AliquotaIVA>${alS}</AliquotaIVA>${nat}
+			</DettaglioLinee>
+			<DatiRiepilogo>
+				<AliquotaIVA>${alS}</AliquotaIVA>${natR}
+				<ImponibileImporto>${imp.toFixed(2)}</ImponibileImporto>
+				<Imposta>${iva.toFixed(2)}</Imposta>
+				<EsigibilitaIVA>I</EsigibilitaIVA>${rif}
+			</DatiRiepilogo>
+		</DatiBeniServizi>
+		<DatiPagamento>
+			<CondizioniPagamento>TP02</CondizioniPagamento>
+			<DettaglioPagamento>
+				<ModalitaPagamento>${mp}</ModalitaPagamento>
+				<ImportoPagamento>${lordo.toFixed(2)}</ImportoPagamento>
+				<IstitutoFinanziario>${xe(cd.banca)}</IstitutoFinanziario>
+				<IBAN>${xe(ib)}</IBAN>
+			</DettaglioPagamento>
+		</DatiPagamento>
+	</FatturaElettronicaBody>
+</FatturaElettronica>`;
+ return{xml:x,nome:`Fattura_${p.d.slice(0,4)}_${num.replace(/[\\/:*?"<>|\s]+/g,'-')}.xml`}}
+async function rzXmlRun(all){const fx=rFx(),l=RS('rzp').filter(q=>q.y===RY&&(all||!q.xd)).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.id-b.id);
+ if(!l.length)return toast(all?'Nessun pagamento in questo anno':'Nessun nuovo pagamento da inviare: tutti già scaricati');
+ const ok=[],no=[],seq={};
+ l.forEach(q=>{let tmp=q,y=q.d.slice(0,4);if(!q.fnum){if(seq[y]==null){const ex=RS('rzp').filter(z=>z.fnum&&z.d.slice(0,4)===y).reduce((m,z)=>Math.max(m,z.fnn||0),0);seq[y]=ex?ex+1:(+fx.st||1)}tmp=Object.assign({},q,{fnum:seq[y]+'/'+fx.sz,fnn:seq[y]})}
+  const r=rzXml(tmp);if(r.err){no.push(`${esc(q.nome)} (${rD(q.d)}): ${r.err}`);return}if(!q.fnum)seq[y]++;ok.push([q,tmp,r])});
+ if(!ok.length)return askQ('Niente da esportare',`Nessun pagamento è esportabile:<br>${no.join('<br>')}`,'Ho capito');
+ if(!await askQ('Scarica fatture XML',`<b>${ok.length}</b> fatture in un file ZIP, da caricare sul gestionale del commercialista.${no.length?`<br><br><b>Non incluse (${no.length}):</b><br>${no.join('<br>')}`:''}`,'Scarica'))return;
+ try{const d=await claude.use('downloads');if(!d)return toast('Salvataggio non disponibile qui');
+  await d.save({filename:`residenza_fatture_xml_${oggi()}.zip`,data:new Blob([zipStore(ok.map(([q,t2,r])=>[r.nome,r.xml]))],{type:'application/zip'})});
+  ok.forEach(([q,t2])=>{if(!q.fnum){q.fnum=t2.fnum;q.fnn=t2.fnn}q.xd=oggi()});save();resDraw();toast(ok.length+' fatture XML salvate')}catch(e){if(!e||e.code!=='declined')toast('Salvataggio non riuscito')}}
 function rsR(){const yrs=[...new Set(RS('rzp').map(q=>(q.per||q.d).slice(0,4)).concat(RS('rzi').map(t=>(t.ini||'').slice(0,4)).filter(Boolean),[oggi().slice(0,4)]))].sort().reverse(),Y=yrs.includes(RY)?RY:yrs[0],mn=oggi().slice(0,7),
  mo=Array.from({length:12},(_,i)=>Y+'-'+String(i+1).padStart(2,'0')),mens=t=>(+t.canone||0)+(+t.spese||0),
  inM=(t,m)=>(!t.ini||t.ini.slice(0,7)<=m)&&(!t.fine||t.fine.slice(0,7)>=m),
@@ -1001,30 +1125,32 @@ $('#rs-b').oninput=e=>{if(e.target.id==='rs-q'){RQ=e.target.value;resDraw()}};
 $('#rs-b').onchange=e=>{if(e.target.id==='rs-y'||e.target.id==='rs-y2'){RY=e.target.value;resDraw()}};
 $('#rs-b').onclick=e=>{const d=e.target.closest?(e.target.closest('[data-ra],[data-rt2],[data-rpay],[data-rric],[data-rmail],[data-rdel]')||{}).dataset||{}:{},id=e.target.id;
  if(id==='rs-seed'){for(let i=1;i<=20;i++)if(!rApt(i))RS('rza').push({id:i,n:i,nome:'Appartamento '+i,canone:0,note:''});save();resDraw();toast('Appartamenti creati');return}
- if(id==='rs-addA'){raOpen(null);return}if(id==='rs-newT'){riOpen(null);return}
+ if(id==='rs-addA'){raOpen(null);return}
+ if(id==='rx-s'){const x=rFx(),g=k=>$('#'+k).value.trim();x.al=g('rx-al');x.sz=g('rx-sz')||'R00';x.st=+g('rx-st')||1;x.ind=g('rx-ind');x.cap=g('rx-cap');x.com=g('rx-com');x.pr=g('rx-pr');save();toast('Impostazioni salvate');return}
+ if(id==='rx-d'||id==='rx-d2'){rzXmlRun(id==='rx-d2');return}if(id==='rs-newT'){riOpen(null);return}
  if(id==='rs-cs'){rCfg().testo=$('#rs-ct').value;save();toast('Testo del contratto salvato');return}
  if(id==='rs-cr'){askQ('Ripristinare il testo originale?','Le tue modifiche al testo del contratto vengono sostituite con il modello originale.','Ripristina').then(ok=>{if(ok){rCfg().testo=RZ_TXT;save();resDraw();toast('Testo ripristinato')}});return}
  if(d.ra){raOpen(+d.ra);return}if(d.rt2){rzTenOpen(+d.rt2);return}if(d.rpay){rzPayOpen(+d.rpay);return}
  if(d.rric){rpScarica(+d.rric);return}if(d.rmail){rpMail(+d.rmail);return}
- if(d.rdel){const p=RS('rzp').find(x=>x.id===+d.rdel);if(!p)return;askQ('Eliminare il pagamento?',`${esc(p.nome)} · ${eur(p.imp)} del ${rD(p.d)}. Anche la ricevuta n. ${p.y}/${p.n} sparisce.`,'Elimina').then(ok=>{if(ok){db.rzp=RS('rzp').filter(x=>x!==p);save();resDraw();toast('Pagamento eliminato')}})}};
+ if(d.rdel){const p=RS('rzp').find(x=>x.id===+d.rdel);if(!p)return;askQ('Eliminare il pagamento?',`${esc(p.nome)} · ${eur(p.imp)} del ${rD(p.d)}. Anche la ricevuta n. ${p.y}/${p.n} sparisce.${p.xd?'<br><b>Attenzione: la fattura XML di questo pagamento è già stata scaricata'+(p.fnum?' (n. '+esc(p.fnum)+')':'')+'.</b>':''}`,'Elimina').then(ok=>{if(ok){db.rzp=RS('rzp').filter(x=>x!==p);save();resDraw();toast('Pagamento eliminato')}})}};
 // ---- Appartamento
 function raOpen(id){const a=id?rApt(id):null;RAS=id;const t=a&&rOcc(a);$('#ra-t').textContent=a?'Appartamento '+a.n:'Nuovo appartamento';$('#ra-n').value=a?a.n:RS('rza').reduce((m,x)=>Math.max(m,x.n),0)+1;$('#ra-nm').value=a?a.nome||'':'';$('#ra-c').value=a&&a.canone||'';$('#ra-x').value=a&&a.note||'';$('#ra-cat').value=a&&a.cat||'';$('#ra-e').textContent='';
  $('#ra-ten').innerHTML=a?(t?`<button class="btn g" id="ra-vt">Apri la scheda di ${esc(t.nome)}</button>`:'<button class="btn g" id="ra-nt">Nuovo inquilino in questo appartamento</button>'):'';$('#ra-d').hidden=!(a&&!RS('rzi').some(x=>x.ap===a.id));$('#dlgra').showModal()}
 $('#ra-no').onclick=()=>$('#dlgra').close();
 $('#ra-ok').onclick=()=>{const n=+$('#ra-n').value,e=$('#ra-e');if(!(n>0)){e.textContent='Scrivi il numero';return}if(RS('rza').some(x=>x.n===n&&x.id!==RAS)){e.textContent='Esiste già un appartamento con questo numero';return}
- let a=RAS?rApt(RAS):null;if(!a){a={id:rNext('ra')};RS('rza').push(a)}a.n=n;a.nome=$('#ra-nm').value.trim();a.canone=+$('#ra-c').value||0;a.note=$('#ra-x').value.trim();a.cat=$('#ra-cat').value.trim();save();$('#dlgra').close();resDraw();toast('Appartamento salvato')};
+ let a=RAS?rApt(RAS):null;if(!a){a={id:rNext('rza')};RS('rza').push(a)}a.n=n;a.nome=$('#ra-nm').value.trim();a.canone=+$('#ra-c').value||0;a.note=$('#ra-x').value.trim();a.cat=$('#ra-cat').value.trim();save();$('#dlgra').close();resDraw();toast('Appartamento salvato')};
 $('#ra-d').onclick=async()=>{if(!await askQ('Eliminare questo appartamento?','Non ha mai avuto inquilini.','Elimina'))return;db.rza=RS('rza').filter(x=>x.id!==RAS);save();$('#dlgra').close();resDraw()};
 $('#ra-ten').onclick=e=>{const a=rApt(RAS);if(!a)return;$('#dlgra').close();if(e.target.id==='ra-vt'){const t=rOcc(a);if(t)rzTenOpen(t.id)}else if(e.target.id==='ra-nt')riOpen(null,a.id)};
 // ---- Inquilino (dati)
 function riOpen(id,ap){const t=id?rTen(id):null;RIE=id;$('#ri-ti').textContent=t?'Modifica inquilino':'Nuovo inquilino';
  const occ=RS('rza').slice().sort((a,b)=>a.n-b.n);$('#ri-ap').innerHTML=occ.map(a=>{const o=rOcc(a);return `<option value="${a.id}" ${o&&(!t||o.id!==t.id)?'disabled':''}>${a.n} · ${esc(rAN(a))}${o&&(!t||o.id!==t.id)?' (occupato)':''}</option>`}).join('');
- const v=(k,x)=>{$('#ri-'+k).value=x==null?'':x};$('#ri-ap').value=t?t.ap:(ap||(occ.find(a=>!rOcc(a))||{}).id||'');v('n',t&&t.nome);v('cf',t&&t.cf);v('nd',t&&t.nd);v('nl',t&&t.nl);v('t',t&&t.tel);v('m',t&&t.mail);v('dt',t&&t.dt||'ID');v('dn',t&&t.dn);v('ds',t&&t.ds);v('i',t?t.ini:oggi());v('f',t&&t.fine);v('c',t?t.canone:((rApt(+$('#ri-ap').value)||{}).canone||''));v('d',t&&t.dep);v('x',t&&t.note);v('sp',t&&t.spese);v('gp',t&&t.gp);v('es',t&&t.esig);$('#ri-e').textContent='';$('#dlgri').showModal()}
+ const v=(k,x)=>{$('#ri-'+k).value=x==null?'':x};$('#ri-ap').value=t?t.ap:(ap||(occ.find(a=>!rOcc(a))||{}).id||'');v('n',t&&t.nome);v('cf',t&&t.cf);v('nd',t&&t.nd);v('nl',t&&t.nl);v('t',t&&t.tel);v('m',t&&t.mail);v('dt',t&&t.dt||'ID');v('dn',t&&t.dn);v('ds',t&&t.ds);v('i',t?t.ini:oggi());v('f',t&&t.fine);v('c',t?t.canone:((rApt(+$('#ri-ap').value)||{}).canone||''));v('d',t&&t.dep);v('cg',t&&t.cg);v('na',t&&t.naz||'IT');v('x',t&&t.note);v('sp',t&&t.spese);v('gp',t&&t.gp);v('es',t&&t.esig);$('#ri-e').textContent='';$('#dlgri').showModal()}
 $('#ri-ap').onchange=()=>{if(!RIE){const a=rApt(+$('#ri-ap').value);if(a&&a.canone)$('#ri-c').value=a.canone}};
 $('#ri-no').onclick=()=>$('#dlgri').close();
 $('#ri-ok').onclick=()=>{const e=$('#ri-e'),g=k=>$('#ri-'+k).value.trim(),ap=+$('#ri-ap').value;if(!g('n')){e.textContent='Scrivi nome e cognome';return}if(!rApt(ap)){e.textContent='Scegli un appartamento';return}
  const oc=rOcc(rApt(ap));if(oc&&oc.id!==RIE){e.textContent="L'appartamento è già occupato da "+oc.nome;return}
- let t=RIE?rTen(RIE):null;if(!t){t={id:rNext('ri'),stato:'attivo'};RS('rzi').push(t)}
- Object.assign(t,{ap,nome:g('n'),cf:g('cf').toUpperCase(),nd:g('nd'),nl:g('nl'),tel:g('t'),mail:g('m'),dt:g('dt'),dn:g('dn'),ds:g('ds'),ini:g('i'),fine:g('f'),canone:+g('c')||0,dep:+g('d')||0,spese:+g('sp')||0,gp:+g('gp')||5,esig:g('es'),note:g('x')});save();$('#dlgri').close();resDraw();toast('Inquilino salvato');if($('#dlgrs').open)rzTenOpen(t.id)};
+ let t=RIE?rTen(RIE):null;if(!t){t={id:rNext('rzi'),stato:'attivo'};RS('rzi').push(t)}
+ Object.assign(t,{ap,nome:g('n'),cf:g('cf').toUpperCase(),nd:g('nd'),nl:g('nl'),tel:g('t'),mail:g('m'),dt:g('dt'),dn:g('dn'),ds:g('ds'),ini:g('i'),fine:g('f'),canone:+g('c')||0,dep:+g('d')||0,cg:g('cg'),naz:g('na')||'IT',spese:+g('sp')||0,gp:+g('gp')||5,esig:g('es'),note:g('x')});save();$('#dlgri').close();resDraw();toast('Inquilino salvato');if($('#dlgrs').open)rzTenOpen(t.id)};
 // ---- Scheda inquilino
 function rzTenOpen(id){const t=rTen(id);if(!t)return;RSC=id;const a=rApt(t.ap),f=fdb()['RI'+id]||{},pg=RS('rzp').filter(p=>p.ri===id).sort((x,y)=>x.d<y.d?1:-1);
  $('#rsc-t').textContent=`${a?a.n+' · ':''}${t.nome}`;
@@ -1070,14 +1196,14 @@ function resPdfContr(t){const J=window.jspdf&&window.jspdf.jsPDF;if(!J){toast('L
 function rzPayOpen(ri){const t=rTen(ri);if(!t)return;RPI=ri;$('#rz-i').innerHTML=`<b>${esc(t.nome)}</b> <span class="mut">${esc(rAN(rApt(t.ap)))}</span>`;$('#rz-e').value=t.canone||'';$('#rz-d').value=oggi();$('#rz-p').value=oggi().slice(0,7);$('#rz-m').value='BONIFICO';$('#rz-x').value='';$('#rz-err').textContent='';$('#dlgrz').showModal()}
 $('#rz-no').onclick=()=>$('#dlgrz').close();
 $('#rz-ok').onclick=()=>{const t=rTen(RPI),e=$('#rz-err'),imp=Math.round((+$('#rz-e').value||0)*100)/100,d=$('#rz-d').value;if(!t)return;if(!(imp>0)){e.textContent='Scrivi un importo maggiore di zero';return}if(!d){e.textContent='Scegli la data';return}
- const y=d.slice(0,4),n=RS('rzp').filter(p=>p.y===y).reduce((m,p)=>Math.max(m,p.n),0)+1;RS('rzp').push({id:rNext('rp'),n,y,d,ri:t.id,ap:t.ap,nome:t.nome,imp,mod:$('#rz-m').value,per:$('#rz-p').value,note:$('#rz-x').value.trim()});save();$('#dlgrz').close();RY=y;if($('#dlgrs').open)rzTenOpen(t.id);resDraw();toast(`Pagamento registrato · ricevuta n. ${y}/${n}`)};
+ const y=d.slice(0,4),n=RS('rzp').filter(p=>p.y===y).reduce((m,p)=>Math.max(m,p.n),0)+1,np={id:rNext('rzp'),n,y,d,ri:t.id,ap:t.ap,nome:t.nome,imp,mod:$('#rz-m').value,per:$('#rz-p').value,note:$('#rz-x').value.trim()};RS('rzp').push(np);save();$('#dlgrz').close();RY=y;if($('#dlgrs').open)rzTenOpen(t.id);resDraw();askQ('Pagamento registrato',`${esc(t.nome)} · ${eur(imp)}. Ricevuta non fiscale n. ${y}/${n} creata.`,'Scarica la ricevuta').then(ok=>{if(ok)rpScarica(np.id)})};
 async function rpPdf(p){const J=window.jspdf&&window.jspdf.jsPDF;if(!J){toast('Libreria PDF non caricata: controlla la connessione');return null}
  const d=new J({unit:'mm',format:'a4'});let lg=null;try{const r=await fetch('logo.png');if(r.ok){const b=await r.blob();lg=await new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result);f.readAsDataURL(b)})}}catch(_){}
  let y=22;if(lg){try{d.addImage(lg,'PNG',18,12,24,24)}catch(_){}}d.setTextColor(28,43,54);d.setFont('helvetica','bold');d.setFontSize(15);d.text('GARDA CENTER S.R.L.',lg?46:18,y);d.setFont('helvetica','normal');d.setFontSize(9.5);d.setTextColor(92,110,125);d.text('Residenza Camporengo · Loc. Camporengo, 37010 Cavaion Veronese (VR)',lg?46:18,y+6);d.text('P.IVA / C.F. 03578820239',lg?46:18,y+11);d.setDrawColor(217,227,234);d.line(18,42,192,42);
- d.setFont('helvetica','bold');d.setFontSize(21);d.setTextColor(59,107,145);d.text('RICEVUTA DI PAGAMENTO',18,58);d.setFont('helvetica','normal');d.setFontSize(10);d.setTextColor(92,110,125);d.text('Canone di locazione',18,64);
+ d.setFont('helvetica','bold');d.setFontSize(21);d.setTextColor(59,107,145);d.text('RICEVUTA DI PAGAMENTO',18,58);d.setFont('helvetica','normal');d.setFontSize(10);d.setTextColor(92,110,125);d.text('Canone di locazione · documento non fiscale',18,64);
  const t=rTen(p.ri)||{};let yy=78;[['Ricevuta n.',p.y+'/'+p.n],['Data',rD(p.d)],['Ricevuto da',p.nome],['Appartamento',rAN(rApt(p.ap))],['Periodo',rMon(p.per)||'-'],['Modalità',p.mod]].forEach(([k,v])=>{d.setFont('helvetica','normal');d.setFontSize(10);d.setTextColor(92,110,125);d.text(k,18,yy);d.setFont('helvetica','bold');d.setFontSize(11.5);d.setTextColor(28,43,54);d.text(pdfSan(String(v)),75,yy);d.setDrawColor(217,227,234);d.line(18,yy+3,192,yy+3);yy+=10});
  yy+=6;d.setFillColor(219,232,242);d.rect(18,yy,174,18,'F');d.setFont('helvetica','normal');d.setFontSize(11);d.setTextColor(28,43,54);d.text('Importo ricevuto',23,yy+11);d.setFont('helvetica','bold');d.setFontSize(18);d.text(rEu(p.imp),187,yy+12,{align:'right'});
- if(p.note){yy+=28;d.setFont('helvetica','normal');d.setFontSize(9.5);d.setTextColor(92,110,125);d.text(d.splitTextToSize(pdfSan(p.note),174),18,yy)}d.setFontSize(9);d.setTextColor(92,110,125);d.text('www.gardacenter.info',18,285);return d.output('blob')}
+ yy+=28;d.setFont('helvetica','normal');d.setFontSize(9.5);d.setTextColor(92,110,125);d.text('Ricevuta di pagamento non fiscale: non sostituisce la fattura.',18,yy);if(p.note){yy+=8;d.setFont('helvetica','normal');d.setFontSize(9.5);d.setTextColor(92,110,125);d.text(d.splitTextToSize(pdfSan(p.note),174),18,yy)}d.setFontSize(9);d.setTextColor(92,110,125);d.text('www.gardacenter.info',18,285);return d.output('blob')}
 async function rpScarica(id){const p=RS('rzp').find(x=>x.id===id);if(!p)return;const bl=await rpPdf(p);if(bl)rSave(bl,`ricevuta-residenza-${p.y}-${p.n}-${String(p.nome).replace(/\W+/g,'_')}.pdf`)}
 async function rpMail(id){const p=RS('rzp').find(x=>x.id===id),t=p&&rTen(p.ri);if(!p||!t)return;if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(t.mail||'').trim())){toast("L'inquilino non ha un'email valida: aggiungila in Modifica dati");return}
  if(!await askQ('Inviare la ricevuta?',`Invio a ${esc(t.mail)} la ricevuta di ${eur(p.imp)} (${esc(rMon(p.per)||rD(p.d))}) in PDF.`,'Invia'))return;
