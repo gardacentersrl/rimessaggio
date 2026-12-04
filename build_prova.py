@@ -37,7 +37,7 @@ PRO=r'''<script>
  
  function L(r,n){var cur=window.UFFICIO?'ufficio':(window.ROLE==='master'?'titolare':window.ROLE);return cur===r?'<b style="text-decoration:underline">'+n+'</b>':'<a href="prova.html'+(r==='titolare'?'':'?ruolo='+r)+'" style="color:#fff">'+n+'</a>'}
  d.innerHTML='<b>MODALITÀ PROVA</b> · i dati sono finti e restano solo su questo dispositivo. Stai provando come: '+L('titolare','titolare')+' · '+L('ufficio','ufficio')+' · '+L('operaio','operaio')+' · '+L('trasportatore','trasportatore')+' · <a href="#" id="provareset" style="color:#fff;font-weight:700">Azzera e ricomincia</a>';
- document.addEventListener('DOMContentLoaded',function(){document.body.insertBefore(d,document.body.firstChild);
+ document.addEventListener('DOMContentLoaded',function(){document.body.insertBefore(d,document.body.firstChild);document.documentElement.style.setProperty('--ban',d.offsetHeight+'px');
   document.getElementById('provareset').onclick=function(e){e.preventDefault();if(!confirm('Cancello tutto quello che hai provato e riparto dai dati finti iniziali. Confermi?'))return;
    var raw=[];for(var j=0;j<window.localStorage.length;j++)raw.push(window.localStorage.key(j));raw.forEach(function(k){if(k.indexOf(P)===0)rm.call(localStorage,k)});location.reload()}});
 })();
