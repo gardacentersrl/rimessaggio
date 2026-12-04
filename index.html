@@ -108,7 +108,7 @@ async function entra(){
   show('s3');msg('');
   if(r.ok&&r.j&&r.j.length){
     var p=r.j[0];$('sql').hidden=true;$('cp').hidden=true;
-    if(['master','trasportatore','operaio'].indexOf(p.ruolo)>=0){location.replace('gestionale.html');return}
+    if(['master','ufficio','trasportatore','operaio'].indexOf(p.ruolo)>=0){location.replace('gestionale.html');return}
     $('t3').textContent='Accesso eseguito come '+s.em+'. L\'area per il ruolo "'+p.ruolo+'" non è ancora disponibile.';
   }else{
     $('t3').textContent='Accesso eseguito come '+s.em+', ma questo indirizzo non è ancora abilitato. Chiedi al titolare di abilitarlo, poi esci e rientra.';
