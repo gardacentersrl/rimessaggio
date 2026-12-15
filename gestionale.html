@@ -1339,9 +1339,18 @@ async function mlSrv(){try{const c=mlCfg(),[g,q]=await Promise.all([mlR('mail_gi
  c.inv={d:oggi(),n:(g&&g[0]&&g[0].n)||0};mlCount();const e=$('#ml-q');e.hidden=!q.length;
  e.innerHTML=q.length?`<b>In coda: ${q.length} email</b> (partono da sole ogni mattina, fino a ${c.lim||100} al giorno). <a href="#" id="ml-qs">Invia ora</a> · <a href="#" id="ml-qx">Annulla quelle in coda</a>`:'';
  if(q.length){$('#ml-qx').onclick=mlQx;$('#ml-qs').onclick=mlFlush}}catch(e){}}
+// Via di riserva: se la funzione "invia-coda" non risponde, le email in coda partono dalla stessa funzione che invia le prove ("invia-email")
+async function mlDirect(){const c0=mlCfg();await mlSrv();const res=Math.max(0,(+c0.lim||100)-(c0.inv.d===oggi()?c0.inv.n:0));if(!res)return{inv:0,err:0,why:'limite di oggi già raggiunto'};
+ const q=await mlR('coda_mail?select=id,chiave,a,oggetto,html,allegati&stato=eq.da_inviare&tipo=like.massivo*&invio_dal=lte.'+oggi()+'&order=id.asc&limit='+res);let inv=0,err=0,why='';
+ for(let i=0;i<q.length;i+=10){const ch=q.slice(i,i+10);mlT(`Invio in corso… ${inv} di ${q.length}`,0,1);let r;
+  try{r=await mlPost(ch.map(m=>({id:m.id,key:m.chiave,to:m.a,subject:m.oggetto,html:m.html,attachments:m.allegati||[]})))}catch(e){why=String(e&&e.message||e);break}
+  const okI=[];for(const x of r.results){if(x.ok)okI.push(x.id);else{err++;why=x.info||why;await mlR('coda_mail?id=eq.'+x.id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({stato:'errore',errore:String(x.info||'').slice(0,300)})})}}
+  if(okI.length){inv+=okI.length;await mlR('coda_mail?id=in.('+okI.join(',')+')',{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({stato:'inviata',inviata:new Date().toISOString()})})}}
+ return{inv,err,why}}
 async function mlFlush(ev){if(ev)ev.preventDefault();let inv=0,err=0,why='';
  mlT('Invio in corso… può volerci un minuto',0,1);
- for(let i=0;i<3;i++){try{const r=await window.__rim.fn('invia-coda',{});inv+=r.inviate||0;err+=r.errori||0;if(r.motivo)why=r.motivo;if(!(r.inviate||r.errori))break}catch(e){why=String(e&&e.message||e);break}}
+ let fail=false;for(let i=0;i<3;i++){try{const r=await window.__rim.fn('invia-coda',{});inv+=r.inviate||0;err+=r.errori||0;if(r.motivo)why=r.motivo;if(!(r.inviate||r.errori))break}catch(e){fail=true;why=String(e&&e.message||e);break}}
+ if(fail&&!inv){try{const d=await mlDirect();inv+=d.inv;err+=d.err;why=d.why||(d.inv?'':why)}catch(e){why=String(e&&e.message||e)}}
  await mlSrv();
  mlT(inv||err?`✓ Partite ${inv} email${err?`, ${err} non riuscite`:''}.${why?' '+why:''}`:`Non è partita nessuna email${why?': '+why:'.'}`,!inv,1)}
 async function mlQx(ev){ev.preventDefault();if(!await askQ("Annullare le email in coda?","Le email non ancora partite non verranno inviate. Quelle già inviate restano inviate.",'Annulla la coda'))return;
