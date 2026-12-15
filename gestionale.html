@@ -1350,7 +1350,7 @@ async function mlDirect(){const c0=mlCfg();await mlSrv();const res=Math.max(0,(+
 async function mlFlush(ev){if(ev)ev.preventDefault();let inv=0,err=0,why='';
  mlT('Invio in corso… può volerci un minuto',0,1);
  let fail=false;for(let i=0;i<3;i++){try{const r=await window.__rim.fn('invia-coda',{});inv+=r.inviate||0;err+=r.errori||0;if(r.motivo)why=r.motivo;if(!(r.inviate||r.errori))break}catch(e){fail=true;why=String(e&&e.message||e);break}}
- if(fail&&!inv){try{const d=await mlDirect();inv+=d.inv;err+=d.err;why=d.why||(d.inv?'':why)}catch(e){why=String(e&&e.message||e)}}
+ if(fail&&!inv){const fe=why;try{const d=await mlDirect();inv+=d.inv;err+=d.err;why=(d.why||'')+(d.inv?'':' (la funzione invia-coda ha risposto: '+fe+')')}catch(e){why=String(e&&e.message||e)+' (invia-coda: '+fe+')'}}
  await mlSrv();
  mlT(inv||err?`✓ Partite ${inv} email${err?`, ${err} non riuscite`:''}.${why?' '+why:''}`:`Non è partita nessuna email${why?': '+why:'.'}`,!inv,1)}
 async function mlQx(ev){ev.preventDefault();if(!await askQ("Annullare le email in coda?","Le email non ancora partite non verranno inviate. Quelle già inviate restano inviate.",'Annulla la coda'))return;
