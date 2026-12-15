@@ -396,6 +396,7 @@ body.role-trasportatore #pd-w,body.role-trasportatore label:has(+#pd-w),body.rol
 
  <section id="ml-p3" hidden>
   <h3>Come arriva a un cliente</h3>
+  <label class="chk" style="margin:0 0 8px"><input type="checkbox" id="ml-ar"> Aggiungi in fondo le righe sull'area clienti (accesso e cosa si può fare)</label>
   <select id="ml-pc"></select>
   <div id="ml-pv" class="card" style="margin-top:8px"></div>
   <button class="btn g" id="ml-ts">Invia una prova a me</button>
@@ -1331,7 +1332,8 @@ function mlCount(){const n=mlSel().length,c=mlCfg(),oggiN=c.inv.d===oggi()?c.inv
  const by={};mlSel().slice(0,res).forEach(c=>{const L=mlLang(c);by[L]=(by[L]||0)+1});const k=Math.min(n,res);
  $('#ml-sum').innerHTML=n?`Pronte <b>${n}</b> email${k<n?` (oggi partono <b>${k}</b>, le altre nei giorni successivi)`:''}: ${Object.entries(by).map(([l,v])=>v+' in '+MLN[l]).join(', ')||'—'}.`:'Nessun cliente da contattare: controlla i destinatari (passo 2).';
  $('#ml-go').textContent=n?`Invia a ${n} client${n===1?'e':'i'}`:'Nessuna email da inviare';$('#ml-go').disabled=!n}
-function mlBuild(c,t){const L=mlLang(c),f=mlFieldsG(c,L);return{L,subject:mlRender(t.ogg[L],f).replace(/<[^>]*>/g,''),html:mlWrap(mlRender(t.txt[L],f)+'<br><br>'+esc(areaLines(L).join('\n')).replace(/\n/g,'<br>'))}}
+const mlArea=()=>{try{return localStorage.getItem('rim-mlarea')!=='0'}catch(_){return true}};
+function mlBuild(c,t){const L=mlLang(c),f=mlFieldsG(c,L);return{L,subject:mlRender(t.ogg[L],f).replace(/<[^>]*>/g,''),html:mlWrap(mlRender(t.txt[L],f)+(mlArea()?'<br><br>'+esc(areaLines(L).join('\n')).replace(/\n/g,'<br>'):''))}}
 function mlPrev(){if(!ML||!ML.w)return;mlGrab();const c=cli($('#ml-pc').value)||mlSel()[0];if(!c){$('#ml-pv').innerHTML='<span class="mut">Nessun cliente con email per l\'anteprima.</span>';return}
  const m=mlBuild(c,ML.w);$('#ml-pv').innerHTML=`<div class="mut">A: ${esc(c.mail||'')} · lingua: ${MLN[m.L]}</div><div style="margin:6px 0"><b>${esc(m.subject)}</b></div>${m.html}`+((ML.w.att[m.L]||[]).length?'<div class="mut">Allegati: '+ML.w.att[m.L].map(x=>esc(x.n)).join(', ')+'</div>':'')}
 function mlSave(){mlGrab();ML.w.filtro=$('#ml-fl').value;const i=db.mtp.findIndex(t=>t.id===ML.w.id);db.mtp[i]=JSON.parse(JSON.stringify(ML.w));save();mlT('✓ Modello salvato')}
@@ -1342,7 +1344,7 @@ let mlMode='';
 $('#ml-t').onchange=()=>mlLoad($('#ml-t').value);
 $('#ml-lg').onclick=e=>{const b=e.target.closest('[data-l]');if(b)mlLangSet(b.dataset.l)};
 $('#ml-fl').onchange=()=>{ML.ex=new Set();mlRecList()};
-$('#ml-pc').onchange=mlPrev;$('#ml-o').oninput=mlPrev;$('#ml-ed').oninput=mlPrev;
+$('#ml-ar').checked=mlArea();$('#ml-ar').onchange=()=>{try{localStorage.setItem('rim-mlarea',$('#ml-ar').checked?'1':'0')}catch(_){}mlPrev()};$('#ml-pc').onchange=mlPrev;$('#ml-o').oninput=mlPrev;$('#ml-ed').oninput=mlPrev;
 $('#ml-tb').onmousedown=e=>{if(e.target.closest('button'))e.preventDefault()};
 $('#ml-tb').onclick=async e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c;$('#ml-ed').focus();
  if(c==='link'){const u=prompt('Indirizzo del link (es. https://www.gardacenter.info)');if(u)document.execCommand('createLink',false,u)}
