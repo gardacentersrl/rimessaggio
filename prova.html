@@ -1887,9 +1887,11 @@ function regDraw(){const b=$('#rg-b'),L=R.lg,T=TXT[L],last=I18.it.st.length-1;
  if(rs_===8)h+=`<div class="card"><b>${esc(R.nm)} ${esc(R.cg)}</b><div class="mut">${esc(R.mail)} · ${esc(R.naz)} · ${esc(R.via)}, ${esc(R.cap)} ${esc(R.citta)}</div><div class="mut">${DTL[L][R.dt]} ${esc(R.dn)} · ${tt('scad')} ${esc(R.ds)} · ${tt('born')} ${esc(R.nasc)} ${tt('inn')} ${esc(R.luogoN)}</div><div class="mut">${VT[L][R.tipo]} ${esc(R.marca)} ${esc(R.targa)} · ${esc(R.lung)} m · ${CTL[L][R.ct]} · ${tt('sNote')} ${LGN[L]}</div><div><b>${eur(tariffa(R.tipo,R.lung,R.dx,R.ct))}</b></div><div class="${R.id&&R.veh?'ok':'ko'}">${R.id?'✓':'✗'} ${tt('sDoc')} · ${R.veh?'✓':'✗'} ${tt('sDocV')}${R.id&&R.veh?'':' '+tt('later')}</div><div class="ok">${tt('sYes')}</div></div>${kiosk?'<p class="mut">'+tt('kioskN')+'</p>':''}`;
  b.innerHTML=h;if(rs_===2)pvPrice();if(rs_===4)sigInit('s1');if(rs_===6)sigInit('sv');if(rs_===7)sigInit('sp');window.scrollTo&&window.scrollTo(0,0)}
 function regErr(){const r=R,t=oggi(),req=(k)=>String(r[k]).trim()?'':tt('e_req',tt('f_'+k));
- if(rs_===0)return req('nm')||req('cg')||(/^\S+@\S+\.\S+$/.test(r.mail.trim())?'':tt('e_mail'))||req('citta')||req('via')||req('cap');
+ const rel=r.mode==='p'; // prenotazioni: obbligatori solo nome, cognome e mezzo
+ if(rs_===0)return rel?(req('nm')||req('cg')||(r.mail.trim()&&!/^\S+@\S+\.\S+$/.test(r.mail.trim())?tt('e_mail'):'')):req('nm')||req('cg')||(/^\S+@\S+\.\S+$/.test(r.mail.trim())?'':tt('e_mail'))||req('citta')||req('via')||req('cap');
+ if(rs_===1&&rel){if(r.nasc){const m=new Date(r.nasc),a=new Date();a.setFullYear(a.getFullYear()-18);if(!(m<=a))return tt('e_minor')}return ''}
  if(rs_===1){const e=req('dn')||req('nasc')||req('luogoN');if(e)return e;const m=new Date(r.nasc);const a=new Date();a.setFullYear(a.getFullYear()-18);if(!(m<=a))return tt('e_minor');return ''}
- if(rs_===2){const e=req('marca')||req('targa')||(tariffaInfo(r.tipo,r.lung,r.dx,r.ct).p>0?'':tt('e_len'));if(e)return e;const e2=(r.mode==='p'?req('stag'):'')||(r.ct!=='A'?req('pdal')||req('pal'):'');if(e2)return e2;if(r.ct!=='A'&&r.pal<r.pdal)return tt('e_req',tt('f_pal'));return ''}
+ if(rs_===2){const e=rel?((String(r.marca).trim()||String(r.targa).trim())?'':tt('e_req',tt('f_marca'))):req('marca')||req('targa')||(tariffaInfo(r.tipo,r.lung,r.dx,r.ct).p>0?'':tt('e_len'));if(e)return e;const e2=(r.mode==='p'?req('stag'):'')||(r.ct!=='A'?req('pdal')||req('pal'):'');if(e2)return e2;if(r.ct!=='A'&&r.pal<r.pdal)return tt('e_req',tt('f_pal'));return ''}
  if(rs_===4)return !r.okc?tt('e_acc'):!r.s1?tt('e_sig'):'';
  if(rs_===5)return !r.okg?tt('e_gen'):'';
  if(rs_===6)return !r.okv?tt('e_ven'):!r.sv?tt('e_vensig'):'';
